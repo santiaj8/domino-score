@@ -1,0 +1,62 @@
+@config "../tailwind.config.ts";
+@import "tailwindcss";
+
+/* Safe-area helper used by the modal */
+.h-safe-bottom {
+  height: env(safe-area-inset-bottom);
+}
+
+/* Dark “fading black” arcade background (closer to first mockup) */
+:root {
+  --bgTop: #05060a;
+  --bgMid: #0a0d14;
+  --bgBot: #04050a;
+}
+
+body {
+  background:
+    radial-gradient(900px 520px at 50% 0%, rgba(255,255,255,0.06), transparent 55%),
+    radial-gradient(1100px 700px at 50% 120%, rgba(0,0,0,0.85), transparent 65%),
+    linear-gradient(180deg, var(--bgTop), var(--bgMid) 50%, var(--bgBot));
+  color-scheme: dark;
+}
+
+/* Very subtle noise vibe without images */
+.arcade-noise {
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Rainbow shimmer text */
+.rainbowShimmer {
+  background: linear-gradient(
+    90deg,
+    #22c55e,
+    #3b82f6,
+    #a855f7,
+    #f97316,
+    #fde047,
+    #22c55e
+  );
+  background-size: 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowMove 2.6s linear infinite;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 320% 50%; }
+}
+
+@keyframes softPulse {
+  0% { filter: brightness(1); transform: translateY(0); }
+  50% { filter: brightness(1.15); transform: translateY(-1px); }
+  100% { filter: brightness(1); transform: translateY(0); }
+}
+
+.softPulse {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
